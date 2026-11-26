@@ -17,7 +17,7 @@ NOT (!) - "El gran inversor"
 
 
 function solicitarDatos() {
-    let nombre = prompt("Ingrese su nombre:");
+    let nombre = prompt("Ingrese su nombre y apellido:");
     let servicio = prompt(
         "Seleccione el trabajo que desea realizar:\n" +
         "1 - Rejas\n" +
@@ -26,17 +26,17 @@ function solicitarDatos() {
         "4 - Escaleras\n" +
         "5 - Pérgolas"
     );
-    let ancho = Number(prompt("Ingrese el ancho en metros:"));
+    let largo = Number(prompt("Ingrese el largo en metros:"));
     let alto = Number(prompt("Ingrese el alto en metros:"));
     return {
         nombre: nombre,
         servicio: servicio,
-        ancho: ancho,
+        largo: largo,
         alto: alto
     };
 }
 
-function calcularPresupuesto(servicio, ancho, alto) {
+function calcularPresupuesto(servicio, largo, alto) {
 
     let precioPorMetro = 0;
 
@@ -59,13 +59,11 @@ function calcularPresupuesto(servicio, ancho, alto) {
         return null;
     }
 
-    let metrosCuadrados = ancho * alto;
+    let metrosCuadrados = largo * alto;
     let presupuesto = metrosCuadrados * precioPorMetro;
     return presupuesto;
 }
 
-
-// 3. SALIDA DE DATOS (FUNCIÓN FLECHA)
 const mostrarResultado = (nombre, servicio, presupuesto) => {
     let trabajos = {
         "1": "Rejas",
@@ -95,16 +93,16 @@ function iniciarSimulador() {
         if (
             datos.nombre === null ||
             datos.nombre.trim() === "" ||
-            datos.ancho <= 0 ||
+            datos.largo <= 0 ||
             datos.alto <= 0 ||
-            isNaN(datos.ancho) ||
+            isNaN(datos.largo) ||
             isNaN(datos.alto)
         ) {
             alert("Datos inválidos. Intente nuevamente.");
         } else {
             let presupuesto = calcularPresupuesto(
                 datos.servicio,
-                datos.ancho,
+                datos.largo,
                 datos.alto
             );
             if (presupuesto === null) {
