@@ -220,7 +220,6 @@ function agregarServicios(lista, nuevoServicio, servicioInicial) {
     console.log("Servicios agregados correctamente.");
 }
 
-
 function eliminarServicio(lista) {
     let eliminado = lista.pop();
 
@@ -228,7 +227,6 @@ function eliminarServicio(lista) {
 
     return eliminado;
 }
-
 
 function buscarServicio(lista, nombre) {
     if (lista.includes(nombre)) {
@@ -241,7 +239,6 @@ function buscarServicio(lista, nombre) {
     }
 }
 
-
 function modificarServicio(lista, indice, nuevoNombre) {
     if (indice >= 0 && indice < lista.length) {
         lista.splice(indice, 1, nuevoNombre);
@@ -252,7 +249,6 @@ function modificarServicio(lista, indice, nuevoNombre) {
     }
 }
 
-
 function mostrarServicios(lista) {
     console.log("----- SERVICIOS DE ARTERRO -----");
 
@@ -260,7 +256,6 @@ function mostrarServicios(lista) {
         console.log("Servicio: " + servicio);
     }
 }
-
 
 function iniciarSimuladorArrays(lista) {
 
@@ -286,7 +281,6 @@ function iniciarSimuladorArrays(lista) {
 
     mostrarServicios(lista);
 }
-
 
 iniciarSimuladorArrays(servicios);
 
