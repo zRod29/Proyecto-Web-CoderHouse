@@ -16,7 +16,7 @@ NOT (!) - "El gran inversor"
 
 
 
-function solicitarDatos() {
+/*function solicitarDatos() {
     let nombre = prompt("Ingrese su nombre y apellido:");
     let servicio = prompt(
         "Seleccione el trabajo que desea realizar:\n" +
@@ -120,19 +120,11 @@ function iniciarSimulador() {
     alert("Gracias por utilizar el simulador de Arterro.");
 }
 
-iniciarSimulador();
-
-
-
-
-
-
-
-
+iniciarSimulador();*/
 
 // lo comento para despues ocupar el que ya tenia antes de haer la preentrega de funciones y si me llego a quedar con el queocupa aleratas tengo que hacer que me ponga los prompt se activen cuando se aprete un boton que diga calcular presupuesto
 
-/*const formulario = document.getElementById("formularioProyecto2");
+const formulario = document.getElementById("formularioProyecto2");
 
 formulario.addEventListener("submit", function (event) {
     event.preventDefault();
@@ -186,7 +178,7 @@ formulario.addEventListener("submit", function (event) {
             continuar = false;
         }
     }
-});*/
+});
 
 const formProyecto = document.getElementById('formularioProyecto');
 
@@ -214,5 +206,89 @@ formProyecto.addEventListener('submit', function(evento) {
     
     window.open(urlWhatsApp, '_blank');
 });
+
+
+
+
+let servicios = ["Rejas", "Portones", "Barandas", "Escaleras", "Pergolas"];
+
+
+function agregarServicios(lista, nuevoServicio, servicioInicial) {
+    lista.push(nuevoServicio);
+    lista.unshift(servicioInicial);
+
+    console.log("Servicios agregados correctamente.");
+}
+
+
+function eliminarServicio(lista) {
+    let eliminado = lista.pop();
+
+    alert("Se ha eliminado el elemento: " + eliminado);
+
+    return eliminado;
+}
+
+
+function buscarServicio(lista, nombre) {
+    if (lista.includes(nombre)) {
+        let posicion = lista.indexOf(nombre);
+
+        console.log("El servicio " + nombre + " existe.");
+        console.log("Se encuentra en el índice: " + posicion);
+    } else {
+        console.log("El servicio " + nombre + " no existe.");
+    }
+}
+
+
+function modificarServicio(lista, indice, nuevoNombre) {
+    if (indice >= 0 && indice < lista.length) {
+        lista.splice(indice, 1, nuevoNombre);
+
+        console.log("Servicio modificado correctamente.");
+    } else {
+        console.log("El índice ingresado no es válido.");
+    }
+}
+
+
+function mostrarServicios(lista) {
+    console.log("----- SERVICIOS DE ARTERRO -----");
+
+    for (let servicio of lista) {
+        console.log("Servicio: " + servicio);
+    }
+}
+
+
+function iniciarSimuladorArrays(lista) {
+
+    agregarServicios(lista, "Muebles industriales", "Pergolas estructurales");
+
+    eliminarServicio(lista);
+
+    let servicioBuscado = prompt("Ingrese el nombre del servicio que desea buscar:");
+
+    if (servicioBuscado !== null && servicioBuscado.trim() !== "") {
+        buscarServicio(lista, servicioBuscado);
+    }
+
+    let indice = Number(prompt("Ingrese el índice del servicio que desea modificar:"));
+
+    let nuevoNombre = prompt("Ingrese el nuevo nombre del servicio:");
+
+    if (nuevoNombre !== null && nuevoNombre.trim() !== "" && Number.isInteger(indice)) {
+        modificarServicio(lista, indice, nuevoNombre);
+    } else {
+        console.log("Los datos ingresados no son válidos.");
+    }
+
+    mostrarServicios(lista);
+}
+
+
+iniciarSimuladorArrays(servicios);
+
 
 
